@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.layout {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  gap: 16px;
+}
+
+.layout__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.layout__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+
+.layout__col {
+  overflow-y: auto;
+  min-height: 0;
+
+  h2 {
+    margin: 0 0 16px;
+  }
+}
+
+.stocks-table {
+  width: 100%;
+}
+
+.chart-container {
+  max-width: 480px;
+}

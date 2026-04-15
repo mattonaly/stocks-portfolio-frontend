@@ -1,0 +1,51 @@
+<div class="layout">
+  <header class="layout__header">
+    <h1>Stock Portfolio</h1>
+    <button mat-flat-button (click)="openAddDialog()">Add</button>
+  </header>
+
+  <div class="layout__grid">
+    <section class="layout__col" aria-label="Stocks table">
+      <table
+        mat-table
+        [dataSource]="stocks()"
+        class="stocks-table mat-elevation-z2"
+        aria-label="Stocks table"
+      >
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef scope="col">Company name</th>
+          <td mat-cell *matCellDef="let row">{{ row.name }}</td>
+        </ng-container>
+        <ng-container matColumnDef="shares">
+          <th mat-header-cell *matHeaderCellDef scope="col">Shares</th>
+          <td mat-cell *matCellDef="let row">{{ row.shares | number }}</td>
+        </ng-container>
+        <ng-container matColumnDef="grossValue">
+          <th mat-header-cell *matHeaderCellDef scope="col">Gross value</th>
+          <td mat-cell *matCellDef="let row">
+            {{ row.grossValue | currency: 'PLN' : 'code' : '1.2-2' }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="netValue">
+          <th mat-header-cell *matHeaderCellDef scope="col">Net value</th>
+          <td mat-cell *matCellDef="let row">
+            {{ row.netValue | currency: 'PLN' : 'code' : '1.2-2' }}
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </section>
+
+    <section class="layout__col" aria-label="Stocks chart">
+      <h2>Shares by company</h2>
+      <div class="chart-container">
+        <canvas
+          #chartCanvas
+          role="img"
+          aria-label="Pie chart showing number of shares per company"
+        ></canvas>
+      </div>
+    </section>
+  </div>
+</div>
