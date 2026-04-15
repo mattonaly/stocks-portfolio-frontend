@@ -45,6 +45,7 @@ export class HomeComponent implements OnDestroy {
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly displayedColumns = ['name', 'shares', 'grossValue', 'netValue'];
+  protected readonly recentlyUpdatedIds = this.stockService.recentlyUpdatedIds;
 
   protected readonly stocks = computed<StockRow[]>(() =>
     this.stockService.stocks().map((s: StockApiItem) => ({

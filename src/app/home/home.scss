@@ -41,6 +41,11 @@
 
 .stocks-table {
   width: 100%;
+
+  tr.row--updated td {
+    background-color: color-mix(in srgb, var(--mat-sys-primary) 12%, transparent);
+    transition: background-color 0.4s ease;
+  }
 }
 
 .chart-container {

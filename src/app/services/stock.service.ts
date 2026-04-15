@@ -12,7 +12,11 @@ export class StockService implements OnDestroy {
   private readonly _stocks = signal<StockApiItem[]>([]);
   readonly stocks = this._stocks.asReadonly();
 
+  private readonly _recentlyUpdatedIds = signal<Set<number>>(new Set());
+  readonly recentlyUpdatedIds = this._recentlyUpdatedIds.asReadonly();
+
   private ws: WebSocket | null = null;
+  private clearHighlightTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
     this.loadData();
@@ -36,6 +40,7 @@ export class StockService implements OnDestroy {
       try {
         const message = JSON.parse(event.data as string) as WsMessage;
         if (message.type !== 'price_update') return;
+        const updatedIds = new Set(message.data.map((u) => u.id));
         this._stocks.update((current) =>
           current.map((stock) => {
             const update = message.data.find((u: StockPriceUpdate) => u.id === stock.id);
@@ -50,6 +55,9 @@ export class StockService implements OnDestroy {
               : stock;
           }),
         );
+        this._recentlyUpdatedIds.set(updatedIds);
+        if (this.clearHighlightTimer) clearTimeout(this.clearHighlightTimer);
+        this.clearHighlightTimer = setTimeout(() => this._recentlyUpdatedIds.set(new Set()), 3000);
       } catch {
         console.error('Failed to parse WebSocket message', event.data);
       }
@@ -58,6 +66,7 @@ export class StockService implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (this.clearHighlightTimer) clearTimeout(this.clearHighlightTimer);
     this.ws?.close();
   }
 }
